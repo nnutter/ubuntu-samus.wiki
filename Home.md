@@ -1,6 +1,6 @@
 #### The Story
 
-This will, at least initially, documenting how to get Ubuntu installed on a 2015 Chromebook Pixel.  The 2015 Chromebook Pixel is sometimes also referred to by it's codename, Samus, or by it's high-end configuration LS (ludicrous speed).
+This will, at least initially, document how to get Ubuntu installed on a 2015 Chromebook Pixel.  The 2015 Chromebook Pixel is sometimes also referred to by it's codename, Samus, or by it's high-end configuration LS (ludicrous speed).
 
 I wasn't interested in dual-booting Ubuntu and Chrome SO so [chrx][] wasn't a good fit.  Nor was I interested in running Ubuntu in a chroot with [crouton][].  I was able to boot from, and install, Fedora 23 and Arch 2016.01.01.
 
