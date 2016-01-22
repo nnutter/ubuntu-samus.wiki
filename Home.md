@@ -6,7 +6,7 @@ I wasn't interested in dual-booting Ubuntu and Chrome SO so [chrx][] wasn't a go
 
 The [linux-samus][] project does support Arch so Arch was a pretty good choice.  With Fedora 23 the audio did not work and the keyboard backlight would not work after waking from sleep.
 
-The [linux-samus][] project does support Ubuntu but none of the Ubuntu installation images would boot for me.  I used information from [Installation/FromLinux][1] to install Ubuntu from the Arch installation image.  This process is detailed in [[Install Ubuntu from Arch USB SD]].
+The [linux-samus][] project also supports Ubuntu but none of the Ubuntu installation images would boot for me.  I used information from [Installation/FromLinux][1] to install Ubuntu from the Arch installation image.  This process is detailed in [[Install Ubuntu from Arch USB SD]].
 
 [chrx]: https://chrx.org/
 [crouton]: https://github.com/dnschneid/crouton
