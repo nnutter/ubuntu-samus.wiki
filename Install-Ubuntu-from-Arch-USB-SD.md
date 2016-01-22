@@ -8,10 +8,10 @@ $ vi /etc/pacman.d/mirrorlist
 
 # Erase all partitions, create a bios_boot partition and a root partition
 $ gdisk /dev/sda
-o, y
-n, enter, enter, +1M, ef02
-n, enter, enter, enter, enter
-w, y
+  o, y
+  n, enter, enter, +1M, ef02
+  n, enter, enter, enter, enter
+  w, y
 $ mkfs.ext4 /dev/sda2
 
 # Trick to make pacstrap into installing into a non-root directory
@@ -33,7 +33,7 @@ $ arch-chroot /mnt/ubuntu/arch-chroot /bin/bash
 $ pacman -Sy --needed base-devel vim
 $ useradd -m -s /bin/bash builder
 $ visudo
-builder ALL=(ALL) NOPASSWD: ALL
+  builder ALL=(ALL) NOPASSWD: ALL
 
 $ su - builder
 $ curl -LO "https://aur.archlinux.org/cgit/aur.git/snapshot/gnupg1.tar.gz"
