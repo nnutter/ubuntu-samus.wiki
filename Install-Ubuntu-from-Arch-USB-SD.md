@@ -1,5 +1,6 @@
-1. Put Chromebook Pixel (Samus) into Developer Mode.
-2. Create Arch USB/SD boot media.
+If you want to replace Chrome OS with any other Linux you need to put the pixel into Developer Mode and enable legacy and USB boot.  Then I burned the Arch installation image to USB/SD and booted off it.
+
+As with the Arch installation process the first thing you do is enable networking and setup the Pacman mirrors:
 
 ```
 # Networking, etc.
