@@ -8,8 +8,9 @@ $ wifi-menu
 $ vi /etc/pacman.d/mirrorlist
 ```
 
+I then erased the SSD and made a `bios_boot` partition and a root partition:
+
 ```
-# Erase all partitions, create a bios_boot partition and a root partition
 $ gdisk /dev/sda
   o, y
   n, enter, enter, +1M, ef02
@@ -17,6 +18,8 @@ $ gdisk /dev/sda
   w, y
 $ mkfs.ext4 /dev/sda2
 ```
+
+To make it easy to remove the Arch chroot once I have Ubuntu installed I did some double-mounting and bind-mounting.  `pacstrap` will refuse to install to a non-mount directory so the `bind` mount fakes out `pacstrap`.
 
 ```
 # Trick to make pacstrap into installing into a non-root directory
@@ -27,17 +30,27 @@ $ mkdir /mnt/ubuntu/arch-chroot
 $ mount -o bind /mnt/arch/arch-chroot /mnt/ubuntu/arch-chroot
 ```
 
+Then I `pacstrap` into my Arch chroot:
+
 ```
 $ pacstrap /mnt/ubuntu/arch-chroot base
 ```
 
+Now mount the root partition inside the Arch chroot so we can `debootstrap` it later:
+
 ```
 # Mount /dev/sda2 into the arch-chroot so we can install Ubuntu from inside
 $ mount /dev/sda2 /mnt/ubuntu/arch-chroot/mnt
+```
 
+Might as well use `genfstab` to generate our `/etc/fstab`:
+
+```
 $ mkdir /mnt/ubuntu/etc
 $ genfstab -U /mnt/ubuntu/arch-chroot/mnt > /mnt/ubuntu/etc/fstab
 ```
+
+Now enter the Arch chroot and prepare it so we can `debootstrap` Ubuntu:
 
 ```
 $ arch-chroot /mnt/ubuntu/arch-chroot /bin/bash
@@ -46,6 +59,8 @@ $ useradd -m -s /bin/bash builder
 $ visudo
   builder ALL=(ALL) NOPASSWD: ALL
 ```
+
+Use the AUR to install `debootstrap` and dependencies:
 
 ```
 $ su - builder
@@ -61,6 +76,8 @@ $ tar -zxvf ubuntu-keyring.tar.gz
 $ ( cd ubuntu-keyring && makepkg -sri )
 $ logout # leave builder
 ```
+
+`debootsrap` Ubuntu:
 
 ```
 # https://help.ubuntu.com/community/Installation/FromLinux
@@ -84,6 +101,8 @@ $ apt-get install language-pack-en-base
 $ apt-get install grub-pc linux-image-generic
 ```
 
+Create a local, admin user:
+
 ```
 $ useradd -m -s /bin/bash nnutter
 $ usermod -aG sudo nnutter
@@ -91,10 +110,14 @@ $ passwd nnutter
 $ passwd
 ```
 
+Install Ubuntu Desktop and remove the Ubiquity installer:
+
 ```
 $ apt-get install ubuntu-desktop ubuntu-standard
 $ apt-get remove ubiquity ubiquity-casper
 ```
+
+All done, reboot:
 
 ```
 $ logout # leave arch-chroot
