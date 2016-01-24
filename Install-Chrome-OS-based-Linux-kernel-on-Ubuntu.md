@@ -6,9 +6,14 @@ $ git clone --depth 1 https://github.com/raphael/linux-samus
 $ ( cd linux-samus/build/debian && sudo dpkg -i *.deb )
 $ ( cd linux-samus/scripts/setup/touchpad && ./setup.systemd.sh )
 $ reboot
+```
 
+Make sure you run `./setup.systemd.sh` because otherwise the touchpad won't work when you reboot.
+
+```
 $ (cd linux-samus/scripts/setup/xorg && ./xaccel.sh )
 $ (cd linux-samus/scripts/setup/sound && ./sound.sh )
+$ reboot
 ```
 
 The [linux-samus][] project also bundles the [xf86-input-cmt][] driver which works better than the synaptics driver:
