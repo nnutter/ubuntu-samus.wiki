@@ -22,7 +22,6 @@ $ mkfs.ext4 /dev/sda2
 To make it easy to remove the Arch chroot once I have Ubuntu installed I did some double-mounting and bind-mounting.  `pacstrap` will refuse to install to a non-mount directory so the `bind` mount fakes out `pacstrap`.
 
 ```
-# Trick to make pacstrap into installing into a non-root directory
 $ mkdir /mnt/ubuntu /mnt/arch
 $ mount /dev/sda2 /mnt/ubuntu
 $ mount /dev/sda2 /mnt/arch
@@ -39,7 +38,6 @@ $ pacstrap /mnt/ubuntu/arch-chroot base
 Now mount the root partition inside the Arch chroot so we can `debootstrap` it later:
 
 ```
-# Mount /dev/sda2 into the arch-chroot so we can install Ubuntu from inside
 $ mount /dev/sda2 /mnt/ubuntu/arch-chroot/mnt
 ```
 
