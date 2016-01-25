@@ -123,3 +123,5 @@ $ reboot
 ```
 
 Once you log into Ubuntu you should enable other Ubuntu software repositories in System Settings > Software & Updates because only the core repo will have been enabled.
+
+Then see [[Install Chrome OS based Linux kernel on Ubuntu]] to get audio working and a better touchpad driver.
