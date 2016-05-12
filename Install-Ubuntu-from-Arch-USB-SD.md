@@ -58,9 +58,17 @@ $ visudo
   builder ALL=(ALL) NOPASSWD: ALL
 ```
 
-Use the AUR to install `debootstrap` and dependencies:
+Next we need to install `deboostrap`.  When this was written it was only available in the AUR so required manual build steps.  However it is now in community so should be installable using `pacman`,
 
 ```
+$ pacman -Sy debootstrap
+```
+
+> If that doesn't work then here are the old directions using the AUR which no longer work but may provide clues to getting it working.  For example, [Ryan Michael][] got it working by updating the `PKGBUILD` and `.SRCINFO` for v1.0.80.
+
+[Ryan Michael]: https://github.com/nnutter/ubuntu-samus/issues/3
+
+> ```
 $ su - builder
 $ curl -LO "https://aur.archlinux.org/cgit/aur.git/snapshot/gnupg1.tar.gz"
 $ curl -LO "https://aur.archlinux.org/cgit/aur.git/snapshot/debootstrap.tar.gz"
